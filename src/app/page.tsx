@@ -1,124 +1,100 @@
 "use client";
 
-import { motion } from "framer-motion";
-import {
-  Code,
-  Brain,
-  Zap,
-  Database,
-  Server,
-  ExternalLink,
-  ChevronRight,
-  Moon,
-  Sun,
-  Menu,
-  X,
-  ArrowRight,
-  Sparkles,
-  Award,
-  BookOpen,
-  Briefcase,
-  GraduationCap,
-  Layers,
-  Terminal,
-  Globe,
-  CheckCircle,
-} from "lucide-react";
 import { useState, useEffect } from "react";
+import {
+  Code, Brain, Zap, Database, Server, ExternalLink, ArrowRight, Sparkles,
+  Award, BookOpen, GraduationCap, Layers, Terminal, Globe, CheckCircle,
+  Sun, Moon, Menu, X,
+} from "lucide-react";
 
-// Custom icons since lucide-react doesn't have GitHub, LinkedIn, or Mail
-const GitHubIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
-    <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+/* ---------- Inline brand icons (lucide-react has no brand icons) ---------- */
+
+const GitHubIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+    <path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.1 5 18.1 5.3 18.1 5.3c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3" />
   </svg>
 );
 
-const LinkedInIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
-    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+const LinkedInIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+    <path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.3zM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.5C0 23.2.8 24 1.8 24h20.4c1 0 1.8-.8 1.8-1.8V1.7C24 .8 23.2 0 22.2 0z" />
   </svg>
 );
 
-const MailIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
-    <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v12h16V6H4zm8 8l-7-5 7-5 7 5-7 5z"/>
+const MailIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className} aria-hidden="true">
+    <rect x="2" y="4" width="20" height="16" rx="2" />
+    <path d="m22 7-10 6L2 7" />
   </svg>
 );
 
-// ============================================
-// DATA
-// ============================================
+/* ---------- Data ---------- */
 
 const projects = [
   {
     id: "ai-automation-platform",
     title: "AI Automation Platform",
     tagline: "Visual workflow orchestration with LLM integration",
-    description: "Full-stack AI-powered workflow automation platform with a visual React Flow editor and FastAPI execution engine. Supports 8 node types, versioning, scheduling, webhooks, JWT auth, and credential encryption.",
-    tech: ["Next.js 15", "React 19", "React Flow", "FastAPI", "PostgreSQL", "Redis", "Celery", "Docker", "OpenAI"],
+    description:
+      "Full-stack workflow automation platform with a visual React Flow editor and FastAPI execution engine. Eight node types, versioning, scheduling, webhooks, JWT auth, and encrypted credentials.",
+    tech: ["Next.js 15", "React Flow", "FastAPI", "PostgreSQL", "Redis", "Celery", "Docker", "OpenAI"],
     category: "AI Engineering",
+    icon: Brain,
     github: "https://github.com/viveksharma-13/ai-automation-platform",
-    demo: "https://ai-automation-platform.vercel.app",
-    apiDocs: "https://ai-automation-platform-api.onrender.com/docs",
-    status: "Live",
-    featured: true,
-    highlights: ["Visual workflow builder", "8 node types", "Async execution with Celery", "JWT + Fernet encryption"],
+    demo: "https://web-kxv6hlw6l-vivek-sharmas-projects-c608da27.vercel.app",
+    status: "Live" as const,
   },
   {
     id: "commerce-order-console",
     title: "Commerce Order Console",
-    tagline: "Full-stack order management with atomic transactions",
-    description: "Production-grade operations console for store staff to manage products, inventory, customer orders, and fulfillment lifecycle. Features atomic order creation, real-time dashboard, and comprehensive API.",
-    tech: ["React 19", "TypeScript", "Vite", "FastAPI", "SQLite (WAL)", "pytest", "Lucide Icons"],
+    tagline: "Order management with atomic transactions",
+    description:
+      "Operations console for products, inventory, and the full order fulfillment lifecycle. Atomic order creation with guarded stock updates, backend-enforced state transitions, and real-time dashboard.",
+    tech: ["React 19", "TypeScript", "Vite", "FastAPI", "SQLite (WAL)", "pytest"],
     category: "Full Stack",
+    icon: Layers,
     github: "https://github.com/viveksharma-13/Commerce-Order-Console",
-    demo: "https://commerce-order-console.vercel.app",
-    apiDocs: "https://commerce-order-console-api.onrender.com/docs",
-    status: "Live",
-    featured: true,
-    highlights: ["Atomic transactions", "Fulfillment lifecycle", "Real-time dashboard", "OpenAPI docs"],
+    demo: "https://web-six-eta-31.vercel.app",
+    status: "Live" as const,
   },
   {
     id: "amazon-price-analyzer",
     title: "Amazon Price Competitor Analysis",
-    tagline: "AI-powered pricing intelligence with LLM insights",
-    description: "Streamlit-based Amazon price intelligence platform. Scrape product data via Oxylabs, discover competitors automatically, and generate AI-powered pricing strategy recommendations.",
+    tagline: "AI-powered pricing intelligence",
+    description:
+      "Scrapes Amazon product data, discovers competitors automatically, and generates LLM-driven pricing strategy insights. Multi-domain support with TinyDB persistence.",
     tech: ["Streamlit", "Python", "Oxylabs API", "OpenAI GPT", "LangChain", "TinyDB"],
-    category: "AI/ML",
+    category: "AI / ML",
+    icon: Zap,
     github: "https://github.com/viveksharma-13/Amazon-Price-Competitor-Analysis-LLM",
-    demo: "https://amazon-price-analyzer.streamlit.app",
-    status: "Live",
-    featured: true,
-    highlights: ["Product scraping", "Competitor discovery", "LLM pricing analysis", "Multi-domain support"],
+    demo: null,
+    status: "Deploying" as const,
   },
   {
     id: "ag-space",
     title: "AgSpace",
-    tagline: "Persistent storage layer for AI agents with semantic search",
-    description: "File system-like storage for AI agents combining PostgreSQL + pgvector for semantic search and MinIO for binary storage. Includes FastAPI HTTP layer and React demo frontend.",
-    tech: ["Python", "FastAPI", "PostgreSQL", "pgvector", "MinIO", "React 19", "TypeScript", "Docker"],
+    tagline: "Persistent storage for AI agents",
+    description:
+      "File system-like storage layer for AI agents: PostgreSQL + pgvector semantic search, S3-compatible binary storage, and a FastAPI HTTP layer with a React demo frontend.",
+    tech: ["Python", "FastAPI", "PostgreSQL", "pgvector", "MinIO", "React"],
     category: "AI Engineering",
+    icon: Database,
     github: "https://github.com/viveksharma-13/Ag-Space",
-    demo: "https://ag-space.vercel.app",
-    apiDocs: "https://ag-space-api.onrender.com/docs",
-    status: "Deploying",
-    featured: true,
-    highlights: ["Semantic vector search", "S3-compatible storage", "Async-first design", "Multi-agent namespaces"],
+    demo: null,
+    status: "Deploying" as const,
   },
   {
     id: "quickbite",
     title: "QuickBite",
     tagline: "Food delivery platform with Stripe payments",
-    description: "Complete food ordering system with customer React app, admin dashboard, and Express/MongoDB backend. Features JWT authentication, Stripe Checkout integration, and real-time order management.",
-    tech: ["React 18", "Vite", "Express.js", "MongoDB", "Mongoose", "JWT", "Stripe", "Axios"],
+    description:
+      "Customer ordering app, admin dashboard, and Express/MongoDB backend with JWT auth and Stripe Checkout. Full menu management and order lifecycle.",
+    tech: ["React 18", "Vite", "Express.js", "MongoDB", "JWT", "Stripe"],
     category: "Full Stack",
+    icon: Server,
     github: "https://github.com/viveksharma-13/QuickBite",
-    demo: "https://quickbite.vercel.app",
-    adminDemo: "https://quickbite-admin.vercel.app",
-    api: "https://quickbite-api.onrender.com",
-    status: "Deploying",
-    featured: true,
-    highlights: ["Customer + Admin apps", "Stripe Checkout", "JWT authentication", "Order lifecycle management"],
+    demo: "https://dist-ivory-sigma-rpytw0ey06.vercel.app",
+    status: "Live" as const,
   },
 ];
 
@@ -139,7 +115,7 @@ const experience = [
     period: "May 2025 – Aug 2025",
     highlights: [
       "Built Azure Data Factory and PySpark pipelines processing 5M+ records daily",
-      "Worked with Azure Data Lake, secure data transfer, incremental loads",
+      "Worked with Azure Data Lake, secure data transfer, and incremental loads",
       "Databricks optimization and Spark execution plan tuning",
     ],
   },
@@ -163,614 +139,325 @@ const certifications = [
 ];
 
 const education = [
-  { degree: "M.Tech — Artificial Intelligence & Data Science", school: "Pimpri Chinchwad College of Engineering, Pune", period: "2024–2026", cgpa: "8.5/10", icon: GraduationCap },
-  { degree: "B.Tech — Computer Science & Engineering", school: "MIT Academy of Engineering, Pune", period: "2018–2022", cgpa: "7.5/10", icon: GraduationCap },
+  {
+    degree: "M.Tech — Artificial Intelligence & Data Science",
+    school: "Pimpri Chinchwad College of Engineering, Pune",
+    period: "2024–2026 · CGPA 8.5/10",
+  },
+  {
+    degree: "B.Tech — Computer Science & Engineering",
+    school: "MIT Academy of Engineering, Pune",
+    period: "2018–2022 · CGPA 7.5/10",
+  },
 ];
 
 const techStack = [
-  { category: "Languages", items: ["Python", "TypeScript", "JavaScript", "SQL", "Nix"] },
-  { category: "Frontend", items: ["React 19", "Next.js 15", "Vite", "React Flow", "Tailwind CSS", "Angular"] },
-  { category: "Backend", items: ["FastAPI", "Express.js", "Flask", "Django", "Node.js"] },
-  { category: "AI & Generative AI", items: ["OpenAI API", "LangChain", "RAG", "AI Agents", "Semantic Search", "Prompt Engineering"] },
-  { category: "Data & Infrastructure", items: ["PostgreSQL", "MySQL", "Redis", "MongoDB", "Celery", "SQLAlchemy", "FAISS", "TinyDB"] },
-  { category: "Cloud & DevOps", items: ["Azure", "Oracle Cloud", "Docker", "Git", "GitHub Actions", "Vercel", "Render", "Streamlit Cloud"] },
+  { category: "Languages", icon: Code, items: ["Python", "TypeScript", "JavaScript", "SQL"] },
+  { category: "Frontend", icon: Globe, items: ["React", "Next.js", "Vite", "React Flow", "Angular"] },
+  { category: "Backend", icon: Server, items: ["FastAPI", "Express.js", "Flask", "Django", "Node.js"] },
+  { category: "AI & Generative AI", icon: Brain, items: ["OpenAI API", "LangChain", "RAG", "AI Agents", "Semantic Search"] },
+  { category: "Data & Infrastructure", icon: Database, items: ["PostgreSQL", "MongoDB", "Redis", "Celery", "FAISS"] },
+  { category: "Cloud & DevOps", icon: Terminal, items: ["Azure", "Oracle Cloud", "Docker", "Vercel", "Render"] },
 ];
 
-// ============================================
-// COMPONENTS
-// ============================================
+const navLinks = ["Projects", "Experience", "Skills", "Certifications", "Education", "Contact"];
 
-const TechBadge = ({ children }: { children: React.ReactNode }) => (
-  <span className="px-3 py-1 text-xs font-medium bg-zinc-800/50 dark:bg-zinc-200/50 border border-zinc-700/50 dark:border-zinc-300/50 rounded-full transition-all hover:border-emerald-500/50 hover:bg-emerald-500/10 dark:hover:bg-emerald-500/10">
-    {children}
-  </span>
-);
+function statusLabel(status: string) {
+  return status === "Live" ? "LIVE" : status === "Deploying" ? "DEPLOYING" : "SOURCE AVAILABLE";
+}
 
-const SectionTitle = ({ title, subtitle }: { title: string; subtitle?: string }) => (
-  <div className="text-center max-w-2xl mx-auto mb-16">
-    <motion.h2
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      className="text-3xl md:text-4xl font-bold tracking-tight mb-4"
-    >
-      {title}
-    </motion.h2>
-    {subtitle && (
-      <motion.p
-        initial={{ opacity: 0, y: 10 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.1 }}
-        className="text-lg text-zinc-500 dark:text-zinc-400"
-      >
-        {subtitle}
-      </motion.p>
-    )}
-  </div>
-);
-
-const ThemeToggle = () => {
-  const [dark, setDark] = useState(true);
-  useEffect(() => {
-    const saved = localStorage.getItem("theme");
-    if (saved) setDark(saved === "dark");
-    else setDark(window.matchMedia("(prefers-color-scheme: dark)").matches);
-  }, []);
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", dark);
-    localStorage.setItem("theme", dark ? "dark" : "light");
-  }, [dark]);
-  return (
-    <button
-      onClick={() => setDark(!dark)}
-      className="p-2 rounded-lg bg-zinc-800/50 dark:bg-zinc-200/50 border border-zinc-700/50 dark:border-zinc-300/50 hover:border-emerald-500/50 transition-all"
-      aria-label="Toggle theme"
-    >
-      {dark ? <Sun className="w-5 h-5 text-amber-400" /> : <Moon className="w-5 h-5 text-zinc-600" />}
-    </button>
-  );
-};
-
-const NavLink = ({ href, children, external = false }: { href: string; children: React.ReactNode; external?: boolean }) => (
-  <a
-    href={href}
-    target={external ? "_blank" : undefined}
-    rel={external ? "noopener noreferrer" : undefined}
-    className="text-zinc-400 hover:text-emerald-400 dark:text-zinc-500 dark:hover:text-emerald-400 transition-colors text-sm font-medium"
-  >
-    {children}
-  </a>
-);
-
-const MobileNavLink = ({ href, children, onClick, className = "" }: { href: string; children: React.ReactNode; onClick: () => void; className?: string }) => (
-  <a
-    href={href}
-    onClick={onClick}
-    className={`py-2 text-zinc-400 hover:text-emerald-400 dark:text-zinc-500 dark:hover:text-emerald-400 transition-colors text-sm font-medium ${className}`}
-  >
-    {children}
-  </a>
-);
-
-const ProjectCard = ({ project, index }: { project: typeof projects[0]; index: number }) => (
-  <motion.article
-    initial={{ opacity: 0, y: 30 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    transition={{ delay: index * 0.1, duration: 0.5 }}
-    className="group relative bg-zinc-900/30 dark:bg-zinc-100/50 border border-zinc-700/50 dark:border-zinc-300/50 rounded-2xl p-6 md:p-8 transition-all hover:border-emerald-500/50 hover:bg-zinc-900/50 dark:hover:bg-zinc-100/80"
-  >
-    <div className="flex items-start justify-between gap-4 mb-4">
-      <div className="flex items-center gap-2">
-        {project.category === "AI Engineering" && <Brain className="w-5 h-5 text-emerald-400" />}
-        {project.category === "Full Stack" && <Layers className="w-5 h-5 text-blue-400" />}
-        {project.category === "AI/ML" && <Zap className="w-5 h-5 text-amber-400" />}
-        <span className="text-xs font-semibold text-emerald-400 dark:text-emerald-500 uppercase tracking-wide">
-          {project.category}
-        </span>
-      </div>
-      <span className={`px-2 py-0.5 text-xs font-medium rounded-full ${
-        project.status === "Live" ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
-        : "bg-amber-500/20 text-amber-400 border border-amber-500/30"
-      }`}>
-        {project.status}
-      </span>
-    </div>
-
-    <h3 className="text-xl font-bold mb-2 group-hover:text-emerald-400 transition-colors">
-      {project.title}
-    </h3>
-    <p className="text-zinc-400 dark:text-zinc-500 text-sm mb-3 font-medium">{project.tagline}</p>
-    <p className="text-zinc-500 dark:text-zinc-400 text-base leading-relaxed mb-5 line-clamp-3">
-      {project.description}
-    </p>
-
-    <div className="flex flex-wrap gap-2 mb-5" role="list" aria-label="Technologies">
-      {project.tech.slice(0, 6).map((t) => (
-        <TechBadge key={t}>{t}</TechBadge>
-      ))}
-      {project.tech.length > 6 && (
-        <TechBadge>+{project.tech.length - 6} more</TechBadge>
-      )}
-    </div>
-
-    <div className="flex flex-wrap gap-3 pt-4 border-t border-zinc-700/50 dark:border-zinc-300/50">
-      <a
-        href={project.github}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="flex items-center gap-2 text-sm font-medium text-zinc-400 hover:text-emerald-400 dark:text-zinc-500 dark:hover:text-emerald-400 transition-colors"
-      >
-        <GitHubIcon />
-        Code
-      </a>
-      {project.demo && (
-        <a
-          href={project.demo}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-2 text-sm font-medium text-zinc-400 hover:text-emerald-400 dark:text-zinc-500 dark:hover:text-emerald-400 transition-colors"
-        >
-          <ExternalLink className="w-4 h-4" />
-          Demo
-        </a>
-      )}
-      {project.adminDemo && (
-        <a
-          href={project.adminDemo}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-2 text-sm font-medium text-zinc-400 hover:text-emerald-400 dark:text-zinc-500 dark:hover:text-emerald-400 transition-colors"
-        >
-          <Server className="w-4 h-4" />
-          Admin
-        </a>
-      )}
-      {project.apiDocs && (
-        <a
-          href={project.apiDocs}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-2 text-sm font-medium text-zinc-400 hover:text-emerald-400 dark:text-zinc-500 dark:hover:text-emerald-400 transition-colors"
-        >
-          <BookOpen className="w-4 h-4" />
-          API Docs
-        </a>
-      )}
-    </div>
-
-    {project.featured && (
-      <motion.div
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 0.5 }}
-        className="absolute top-4 right-4"
-      >
-        <Sparkles className="w-5 h-5 text-emerald-400" />
-      </motion.div>
-    )}
-  </motion.article>
-);
-
-const ExperienceCard = ({ exp, index }: { exp: typeof experience[0]; index: number }) => (
-  <motion.div
-    initial={{ opacity: 0, x: -30 }}
-    whileInView={{ opacity: 1, x: 0 }}
-    viewport={{ once: true }}
-    transition={{ delay: index * 0.1 }}
-    className="relative pl-8 border-l border-zinc-700/50 dark:border-zinc-300/50"
-  >
-    <div className="absolute left-[-10px] top-2 w-4 h-4 rounded-full bg-emerald-400 border-4 border-zinc-950 dark:border-white" />
-    <p className="text-sm text-emerald-400 font-medium mb-1">{exp.period}</p>
-    <h4 className="text-lg font-bold mb-1">{exp.role}</h4>
-    <p className="text-zinc-400 dark:text-zinc-500 mb-3">{exp.company}</p>
-    <ul className="space-y-1.5">
-      {exp.highlights.map((h, i) => (
-        <li key={i} className="text-zinc-300 dark:text-zinc-600 text-sm flex items-start gap-2">
-          <CheckCircle className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
-          {h}
-        </li>
-      ))}
-    </ul>
-  </motion.div>
-);
-
-const CertCard = ({ cert }: { cert: typeof certifications[0] }) => (
-  <motion.div
-    initial={{ opacity: 0, scale: 0.9 }}
-    whileInView={{ opacity: 1, scale: 1 }}
-    viewport={{ once: true }}
-    className="p-5 bg-zinc-900/30 dark:bg-zinc-100/50 border border-zinc-700/50 dark:border-zinc-300/50 rounded-xl hover:border-emerald-500/50 transition-all"
-  >
-    <cert.icon className="w-6 h-6 text-emerald-400 mb-2" />
-    <h4 className="font-bold text-sm mb-1">{cert.name}</h4>
-    <p className="text-zinc-500 dark:text-zinc-400 text-xs">{cert.issuer} • {cert.year}</p>
-  </motion.div>
-);
-
-const EduCard = ({ edu }: { edu: typeof education[0] }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 20 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    className="p-5 bg-zinc-900/30 dark:bg-zinc-100/50 border border-zinc-700/50 dark:border-zinc-300/50 rounded-xl"
-  >
-    <edu.icon className="w-6 h-6 text-emerald-400 mb-2" />
-    <h4 className="font-bold text-sm mb-1">{edu.degree}</h4>
-    <p className="text-zinc-500 dark:text-zinc-400 text-xs mb-1">{edu.school}</p>
-    <p className="text-zinc-400 dark:text-zinc-500 text-xs">{edu.period} • CGPA: {edu.cgpa}</p>
-  </motion.div>
-);
-
-// ============================================
-// MAIN PAGE
-// ============================================
+/* ---------- Page ---------- */
 
 export default function Home() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [dark, setDark] = useState(true);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const saved = localStorage.getItem("theme");
+    if (saved) setDark(saved === "dark");
   }, []);
 
+  useEffect(() => {
+    document.documentElement.style.setProperty("--bg", dark ? "#0a0a0f" : "#f7f7f8");
+    document.documentElement.style.setProperty("--bg-raised", dark ? "#111318" : "#ffffff");
+    document.documentElement.style.setProperty("--bg-hover", dark ? "#16181f" : "#f0f0f2");
+    document.documentElement.style.setProperty("--border", dark ? "#23262f" : "#e4e4e7");
+    document.documentElement.style.setProperty("--border-hover", dark ? "#2e323d" : "#d4d4d8");
+    document.documentElement.style.setProperty("--text", dark ? "#e7e9ee" : "#18181b");
+    document.documentElement.style.setProperty("--text-muted", dark ? "#9aa0ad" : "#52525b");
+    document.documentElement.style.setProperty("--text-faint", dark ? "#6b7280" : "#71717a");
+    localStorage.setItem("theme", dark ? "dark" : "light");
+  }, [dark]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const darkProps = dark ? {} : { style: {} as React.CSSProperties };
+
   return (
-    <div className="min-h-screen bg-zinc-950 dark:bg-white text-zinc-100 dark:text-zinc-900 font-sans antialiased">
+    <div className="page" {...darkProps}>
       {/* Navigation */}
-      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-zinc-950/80 dark:bg-white/80 backdrop-blur-md border-b border-zinc-800/50 dark:border-zinc-200/50" : "bg-transparent"
-      }`}>
-        <div className="max-w-7xl mx-auto px-6 py-4">
-          <div className="flex items-center justify-between">
-            <motion.a
-              href="#"
-              className="font-bold text-xl tracking-tight"
-              whileHover={{ scale: 1.02 }}
-            >
-              VS
-            </motion.a>
-
-            <div className="hidden md:flex items-center gap-8">
-              {["#projects", "#experience", "#tech", "#certifications", "#education", "#contact"].map((href) => (
-                <NavLink key={href} href={href}>{href.replace("#", "")}</NavLink>
-              ))}
-              <ThemeToggle />
-            </div>
-
-            <div className="md:hidden flex items-center gap-4">
-              <ThemeToggle />
-              <button
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2 rounded-lg bg-zinc-800/50 dark:bg-zinc-200/50"
-                aria-label="Toggle menu"
-              >
-                {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-              </button>
-            </div>
+      <nav className={`nav ${scrolled ? "scrolled" : ""}`}>
+        <div className="nav-inner">
+          <a href="#top" className="nav-logo">
+            VS<span>.</span>
+          </a>
+          <div className="nav-links">
+            {navLinks.map((l) => (
+              <a key={l} href={`#${l.toLowerCase()}`}>
+                {l}
+              </a>
+            ))}
           </div>
-
-          {mobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              className="md:hidden py-4 border-t border-zinc-800/50 dark:border-zinc-200/50"
+          <div className="nav-right">
+            <button className="icon-btn" onClick={() => setDark(!dark)} aria-label="Toggle theme">
+              {dark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+            <button
+              className="icon-btn nav-burger"
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label="Toggle menu"
             >
-              <div className="flex flex-col gap-4 pt-4">
-                {["#projects", "#experience", "#tech", "#certifications", "#education", "#contact"].map((href) => (
-                  <MobileNavLink key={href} href={href} onClick={() => setMobileMenuOpen(false)} className="py-2">
-                    {href.replace("#", "")}
-                  </MobileNavLink>
-                ))}
-              </div>
-            </motion.div>
-          )}
+              {menuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            </button>
+          </div>
         </div>
+        {menuOpen && (
+          <div className="mobile-menu">
+            {navLinks.map((l) => (
+              <a key={l} href={`#${l.toLowerCase()}`} onClick={() => setMenuOpen(false)}>
+                {l}
+              </a>
+            ))}
+          </div>
+        )}
       </nav>
 
-      <main className="pt-20">
-        {/* Hero */}
-        <section className="relative min-h-[90vh] flex items-center justify-center px-6 py-20 overflow-hidden">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="max-w-5xl mx-auto text-center relative z-10"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.2, duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm font-medium mb-6"
-            >
-              <Sparkles className="w-4 h-4" />
-              <span>Full Stack Engineer · AI Engineer · Generative AI · AI Automation</span>
-            </motion.div>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6 bg-gradient-to-r from-white via-emerald-300 to-white dark:from-zinc-900 dark:via-emerald-400 dark:to-zinc-900 bg-clip-text text-transparent"
-            >
-              Building Practical Software.<br />
-              <span className="bg-gradient-to-r from-emerald-400 to-emerald-600 bg-clip-text text-transparent">
-                Exploring Intelligent Systems.
-              </span>
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="text-lg md:text-xl text-zinc-400 dark:text-zinc-500 max-w-2xl mx-auto mb-10 leading-relaxed"
-            >
-              I build production-grade full-stack applications, LLM-powered systems with RAG and agentic workflows,
-              automation platforms, and distributed data pipelines. Focused on reliable, maintainable engineering.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-              className="flex flex-col sm:flex-row items-center justify-center gap-4"
-            >
-              <a
-                href="#projects"
-                className="group inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-emerald-500 text-zinc-950 font-semibold hover:bg-emerald-400 transition-all"
-              >
-                View Projects
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </a>
-              <a
-                href="https://github.com/viveksharma-13"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl border border-zinc-700/50 dark:border-zinc-300/50 text-zinc-200 dark:text-zinc-800 font-semibold hover:border-emerald-500/50 hover:bg-zinc-800/50 dark:hover:bg-zinc-200/50 transition-all"
-              >
-                <GitHubIcon />
-                GitHub
-              </a>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-              className="mt-16 flex items-center justify-center gap-8 text-sm text-zinc-500 dark:text-zinc-400"
-            >
-              <div className="flex items-center gap-2">
-                <Code className="w-4 h-4 text-emerald-400" />
-                <span>2+ Years Experience</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Brain className="w-4 h-4 text-emerald-400" />
-                <span>M.Tech AI & DS</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Award className="w-4 h-4 text-emerald-400" />
-                <span>4× Oracle Certified</span>
-              </div>
-            </motion.div>
-          </motion.div>
-
-          {/* Background decoration */}
-          <div className="absolute inset-0 -z-10 overflow-hidden">
-            <div className="absolute top-20 left-10 w-72 h-72 bg-emerald-500/5 rounded-full blur-3xl animate-pulse" />
-            <div className="absolute bottom-20 right-10 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "2s" }} />
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-r from-emerald-500/5 to-transparent rounded-full blur-3xl" />
+      {/* Hero */}
+      <section className="hero" id="top">
+        <div className="hero-glow hero-glow-1" />
+        <div className="hero-glow hero-glow-2" />
+        <div className="container hero-content">
+          <div className="hero-badge anim anim-1">
+            <Sparkles className="w-3.5 h-3.5" />
+            Full Stack Engineer · AI Engineer · Generative AI
           </div>
-        </section>
-
-        {/* Projects */}
-        <section id="projects" className="py-24 px-6">
-          <div className="max-w-7xl mx-auto">
-            <SectionTitle
-              title="Featured Projects"
-              subtitle="Five production-ready applications showcasing full-stack engineering, AI/ML, and automation expertise"
-            />
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {projects.map((p, i) => (
-                <ProjectCard key={p.id} project={p} index={i} />
-              ))}
+          <h1 className="anim anim-2">
+            Building Practical Software.
+            <br />
+            <span className="accent">Engineering Intelligent Systems.</span>
+          </h1>
+          <p className="hero-sub anim anim-3">
+            I build production-grade full-stack applications, LLM-powered systems with RAG and agentic
+            workflows, automation platforms, and distributed data pipelines — focused on reliable,
+            maintainable engineering.
+          </p>
+          <div className="hero-actions anim anim-4">
+            <a href="#projects" className="btn btn-primary">
+              View Projects <ArrowRight className="w-4 h-4" />
+            </a>
+            <a href="https://github.com/viveksharma-13" target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+              <GitHubIcon className="w-4 h-4" /> GitHub
+            </a>
+          </div>
+          <div className="hero-stats anim anim-5">
+            <div className="hero-stat">
+              <Code className="w-4 h-4" /> 2+ Years Experience
             </div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mt-12"
-            >
-              <a
-                href="https://github.com/viveksharma-13?tab=repositories"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-emerald-400 hover:text-emerald-300 font-medium"
-              >
-                View All Repositories
-                <ExternalLink className="w-4 h-4" />
-              </a>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* Experience */}
-        <section id="experience" className="py-24 px-6 bg-zinc-900/30 dark:bg-zinc-100/30">
-          <div className="max-w-4xl mx-auto">
-            <SectionTitle
-              title="Professional Experience"
-              subtitle="Building scalable systems across AI, data engineering, and full-stack development"
-            />
-
-            <div className="space-y-8">
-              {experience.map((exp, i) => (
-                <ExperienceCard key={exp.role} exp={exp} index={i} />
-              ))}
+            <div className="hero-stat">
+              <Brain className="w-4 h-4" /> M.Tech AI &amp; Data Science
+            </div>
+            <div className="hero-stat">
+              <Award className="w-4 h-4" /> 4× Oracle Certified
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Tech Stack */}
-        <section id="tech" className="py-24 px-6">
-          <div className="max-w-6xl mx-auto">
-            <SectionTitle
-              title="Technology Stack"
-              subtitle="Modern tools and frameworks for building robust, scalable applications"
-            />
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {techStack.map((cat, i) => (
-                <motion.div
-                  key={cat.category}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.05 }}
-                  className="p-6 bg-zinc-900/30 dark:bg-zinc-100/50 border border-zinc-700/50 dark:border-zinc-300/50 rounded-2xl hover:border-emerald-500/50 transition-all"
-                >
-                  <div className="flex items-center gap-2 mb-4">
-                    {cat.category === "Languages" && <Code className="w-5 h-5 text-emerald-400" />}
-                    {cat.category === "Frontend" && <Globe className="w-5 h-5 text-emerald-400" />}
-                    {cat.category === "Backend" && <Server className="w-5 h-5 text-emerald-400" />}
-                    {cat.category === "AI & Generative AI" && <Brain className="w-5 h-5 text-emerald-400" />}
-                    {cat.category === "Data & Infrastructure" && <Database className="w-5 h-5 text-emerald-400" />}
-                    {cat.category === "Cloud & DevOps" && <Terminal className="w-5 h-5 text-emerald-400" />}
-                    <h3 className="font-semibold">{cat.category}</h3>
+      {/* Projects */}
+      <section id="projects">
+        <div className="container">
+          <div className="section-head">
+            <h2>Featured Projects</h2>
+            <p>Five production applications spanning full-stack engineering, AI/ML, and automation.</p>
+          </div>
+          <div className="projects-grid">
+            {projects.map((p) => (
+              <article key={p.id} className="project-card">
+                <div className="project-top">
+                  <div className="project-category">
+                    <p.icon className="w-4 h-4" />
+                    {p.category}
                   </div>
-                  <div className="flex flex-wrap gap-2">
-                    {cat.items.map((item) => (
-                      <TechBadge key={item}>{item}</TechBadge>
-                    ))}
-                  </div>
-                </motion.div>
-              ))}
-            </div>
+                  <span className={`status-pill status-${p.status.toLowerCase().replace(" ", "-")}`}>
+                    {statusLabel(p.status)}
+                  </span>
+                </div>
+                <h3>{p.title}</h3>
+                <p className="project-tagline">{p.tagline}</p>
+                <p className="project-desc">{p.description}</p>
+                <div className="tech-row">
+                  {p.tech.map((t) => (
+                    <span key={t} className="tech-pill">{t}</span>
+                  ))}
+                </div>
+                <div className="project-links">
+                  <a href={p.github} target="_blank" rel="noopener noreferrer" className="project-link">
+                    <GitHubIcon /> Code
+                  </a>
+                  {p.demo && (
+                    <a href={p.demo} target="_blank" rel="noopener noreferrer" className="project-link">
+                      <ExternalLink className="w-4 h-4" /> Live Demo
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
           </div>
-        </section>
-
-        {/* Certifications */}
-        <section id="certifications" className="py-24 px-6 bg-zinc-900/30 dark:bg-zinc-100/30">
-          <div className="max-w-4xl mx-auto">
-            <SectionTitle
-              title="Certifications & Research"
-              subtitle="Validated expertise and peer-reviewed contributions to AI and Data Science"
-            />
-
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
-              {certifications.map((cert) => (
-                <CertCard key={cert.name} cert={cert} />
-              ))}
-            </div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="p-6 bg-zinc-900/30 dark:bg-zinc-100/50 border border-zinc-700/50 dark:border-zinc-300/50 rounded-2xl"
-            >
-              <h3 className="font-bold mb-3 flex items-center gap-2">
-                <BookOpen className="w-5 h-5 text-emerald-400" />
-                Research Publications
-              </h3>
-              <ul className="space-y-2 text-zinc-400 dark:text-zinc-500 text-sm">
-                <li>• Author of three research papers in AI and Data Science, including AI-based food spoilage prediction</li>
-                <li>• Two papers submitted to Springer Scopus-indexed publications under review</li>
-                <li>• Research focus: Applied ML, IoT sensor systems, generative AI applications</li>
-              </ul>
-            </motion.div>
+          <div className="projects-more">
+            <a href="https://github.com/viveksharma-13?tab=repositories" target="_blank" rel="noopener noreferrer">
+              View all repositories <ExternalLink className="w-4 h-4" />
+            </a>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Education */}
-        <section id="education" className="py-24 px-6">
-          <div className="max-w-2xl mx-auto">
-            <SectionTitle
-              title="Education"
-              subtitle="Academic foundation in computer science and artificial intelligence"
-            />
-
-            <div className="space-y-4">
-              {education.map((edu) => (
-                <EduCard key={edu.degree} edu={edu} />
-              ))}
-            </div>
+      {/* Experience */}
+      <section id="experience" className="section-alt">
+        <div className="container">
+          <div className="section-head">
+            <h2>Professional Experience</h2>
+            <p>Building scalable systems across AI, data engineering, and full-stack development.</p>
           </div>
-        </section>
-
-        {/* Contact */}
-        <section id="contact" className="py-24 px-6 bg-zinc-900/30 dark:bg-zinc-100/30">
-          <div className="max-w-2xl mx-auto text-center">
-            <SectionTitle
-              title="Let's Connect"
-              subtitle="Open to Full Stack Engineering, AI Engineering, Generative AI, and AI Automation roles"
-            />
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10"
-            >
-              <a
-                href="https://linkedin.com/in/vivek-sharma-ai"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-zinc-700/50 dark:border-zinc-300/50 text-zinc-200 dark:text-zinc-800 font-medium hover:border-emerald-500/50 hover:bg-zinc-800/50 dark:hover:bg-zinc-200/50 transition-all"
-              >
-                <LinkedInIcon />
-                LinkedIn
-              </a>
-              <a
-                href="https://github.com/viveksharma-13"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-zinc-700/50 dark:border-zinc-300/50 text-zinc-200 dark:text-zinc-800 font-medium hover:border-emerald-500/50 hover:bg-zinc-800/50 dark:hover:bg-zinc-200/50 transition-all"
-              >
-                <GitHubIcon />
-                GitHub
-              </a>
-              <a
-                href="mailto:vivek.sharma227777@gmail.com"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 text-zinc-950 font-medium hover:bg-emerald-400 transition-all"
-              >
-                <MailIcon />
-                Email
-              </a>
-            </motion.div>
-
-            <motion.p
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-              className="text-zinc-500 dark:text-zinc-400 text-sm"
-            >
-              Pune, India · Available for remote & hybrid roles
-            </motion.p>
+          <div className="timeline">
+            {experience.map((e) => (
+              <div key={e.role} className="timeline-item">
+                <p className="timeline-period">{e.period}</p>
+                <h3>{e.role}</h3>
+                <p className="timeline-company">{e.company}</p>
+                <ul>
+                  {e.highlights.map((h) => (
+                    <li key={h}>
+                      <CheckCircle className="w-4 h-4" />
+                      {h}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
-        </section>
-      </main>
+        </div>
+      </section>
+
+      {/* Skills */}
+      <section id="skills">
+        <div className="container">
+          <div className="section-head">
+            <h2>Technology Stack</h2>
+            <p>Modern tools and frameworks for building robust, scalable applications.</p>
+          </div>
+          <div className="stack-grid">
+            {techStack.map((c) => (
+              <div key={c.category} className="stack-card">
+                <div className="stack-head">
+                  <c.icon className="w-5 h-5" />
+                  {c.category}
+                </div>
+                <div className="tech-row">
+                  {c.items.map((t) => (
+                    <span key={t} className="tech-pill">{t}</span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Certifications & Research */}
+      <section id="certifications" className="section-alt">
+        <div className="container">
+          <div className="section-head">
+            <h2>Certifications &amp; Research</h2>
+            <p>Validated expertise and peer-reviewed contributions to AI and Data Science.</p>
+          </div>
+          <div className="certs-grid">
+            {certifications.map((c) => (
+              <div key={c.name} className="cert-card">
+                <c.icon className="w-6 h-6" />
+                <h4>{c.name}</h4>
+                <p>{c.issuer} · {c.year}</p>
+              </div>
+            ))}
+          </div>
+          <div className="research-box">
+            <h3>
+              <BookOpen className="w-5 h-5" />
+              Research Publications
+            </h3>
+            <ul>
+              <li>• Author of three research papers in AI and Data Science, including AI-based food spoilage prediction</li>
+              <li>• Two papers submitted to Springer Scopus-indexed publications, currently under review</li>
+              <li>• Research focus: applied ML, IoT sensor systems, and generative AI applications</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Education */}
+      <section id="education">
+        <div className="container">
+          <div className="section-head">
+            <h2>Education</h2>
+            <p>Academic foundation in computer science and artificial intelligence.</p>
+          </div>
+          <div className="edu-grid">
+            {education.map((e) => (
+              <div key={e.degree} className="edu-card">
+                <GraduationCap className="w-6 h-6" />
+                <h4>{e.degree}</h4>
+                <p>{e.school}</p>
+                <p>{e.period}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="section-alt">
+        <div className="container contact-inner">
+          <div className="section-head">
+            <h2>Let&apos;s Connect</h2>
+            <p>Open to Full Stack Engineering, AI Engineering, Generative AI, and AI Automation roles.</p>
+          </div>
+          <div className="contact-actions">
+            <a href="https://linkedin.com/in/vivek-sharma-ai" target="_blank" rel="noopener noreferrer" className="contact-btn">
+              <LinkedInIcon className="w-4 h-4" /> LinkedIn
+            </a>
+            <a href="https://github.com/viveksharma-13" target="_blank" rel="noopener noreferrer" className="contact-btn">
+              <GitHubIcon className="w-4 h-4" /> GitHub
+            </a>
+            <a href="mailto:vivek.sharma227777@gmail.com" className="contact-btn contact-btn-primary">
+              <MailIcon className="w-4 h-4" /> Email Me
+            </a>
+          </div>
+          <p className="contact-note">Pune, India · Available for remote &amp; hybrid roles</p>
+        </div>
+      </section>
 
       {/* Footer */}
-      <footer className="py-8 px-6 border-t border-zinc-800/50 dark:border-zinc-200/50">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-zinc-500 dark:text-zinc-400 text-sm">
-            © 2026 Vivek Sharma. Built with Next.js 15, Tailwind CSS, and Framer Motion.
-          </p>
-          <div className="flex items-center gap-6 text-sm text-zinc-500 dark:text-zinc-400">
-            <a href="https://github.com/viveksharma-13" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition-colors">
-              GitHub
-            </a>
-            <a href="https://linkedin.com/in/vivek-sharma-ai" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition-colors">
-              LinkedIn
-            </a>
-            <a href="mailto:vivek.sharma227777@gmail.com" className="hover:text-emerald-400 transition-colors">
-              Email
-            </a>
+      <footer className="footer">
+        <div className="container footer-inner">
+          <p>© 2026 Vivek Sharma. Built with Next.js 16.</p>
+          <div className="footer-links">
+            <a href="https://github.com/viveksharma-13" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://linkedin.com/in/vivek-sharma-ai" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="mailto:vivek.sharma227777@gmail.com">Email</a>
           </div>
         </div>
       </footer>
