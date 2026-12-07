@@ -67,8 +67,8 @@ const projects = [
     category: "AI / ML",
     icon: Zap,
     github: "https://github.com/viveksharma-13/Amazon-Price-Competitor-Analysis-LLM",
-    demo: null,
-    status: "Deploying" as const,
+    demo: "https://amazon-price-competitor-analysis-llm-atkbtu9rdf2zdqz5chtsvd.streamlit.app/",
+    status: "Live" as const,
   },
   {
     id: "ag-space",
