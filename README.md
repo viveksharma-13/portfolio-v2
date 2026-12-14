@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vivek Sharma — Portfolio (v2, "Systems Notebook")
 
-## Getting Started
+Personal portfolio for a Full Stack & AI Engineer. Production: https://portfolio-v2-mu-two-91.vercel.app
 
-First, run the development server:
+Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · plain CSS (tokens + CSS Modules) · `output: "export"` (fully static).
+
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run lint
+npm run build   # static site in ./out
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/
+  app/
+    layout.tsx            fonts, metadata, pre-paint theme script, Person JSON-LD
+    page.tsx              single page, Server Component
+    globals.css           design tokens (dark + light), base styles, shared primitives
+    icon.svg, apple-icon.png, opengraph-image.png, sitemap.ts, robots.ts, not-found.tsx
+  components/             one component + one CSS Module each
+    SiteHeader.tsx        client: theme toggle, mobile menu, active-section nav
+    CopyEmail.tsx         client: copy-to-clipboard
+    SystemDiagram.tsx     data-driven SVG architecture diagrams (no client JS)
+    Hero, Work, Experience, Capabilities, Credentials, Contact, SiteFooter …
+  content/                all copy and data, typed
+    site.ts               profile, links, proof points
+    projects.ts           case studies + diagram definitions, demo status
+    experience.ts, capabilities.ts, credentials.ts
+public/
+  vivek-sharma.jpeg       portrait
+  vivek-sharma-resume.pdf résumé (source of truth for all claims)
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Editing content
 
-## Learn More
+- **Facts come from the résumé** (`public/vivek-sharma-resume.pdf`). Change the PDF first, then the matching file in `src/content/`.
+- **Project architecture** in `src/content/projects.ts` was read from each public repository. Diagram nodes sit on a 4×3 grid (`C`/`R` constants); edges route automatically between node sides (`t`/`r`/`b`/`l`).
+- **Demo status** is shown honestly (`live`, `sleeps`, `ui-only`, `private`, `source`). Re-check a demo in a private window before changing its status. The AI Automation Platform preview is behind Vercel login, so it isn't linked (`restrictedPreviewUrl`).
 
-To learn more about Next.js, take a look at the following resources:
+## Theme
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`<html data-theme="dark|light">` is set before first paint by an inline script (saved choice → system preference). Tokens live in `globals.css`; light-theme overrides are under `:root[data-theme="light"]`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Social image
 
-## Deploy on Vercel
+`src/app/opengraph-image.png` (1200×630) and `apple-icon.png` are static files, so static hosting serves them as `image/png`. To regenerate them, render a 1200×630 card in the same style and replace the files.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Linked to the Vercel project `portfolio-v2` (`.vercel/`, not committed). Deployments use the Vercel CLI:
+
+```bash
+npx vercel deploy          # preview: verify it first
+npx vercel deploy --prod   # promote to production
+```
