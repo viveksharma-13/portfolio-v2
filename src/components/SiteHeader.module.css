@@ -1,0 +1,236 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-h);
+  border-bottom: 1px solid transparent;
+  transition: background-color var(--dur) ease, border-color var(--dur) ease;
+}
+
+.header[data-scrolled] {
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  border-bottom-color: var(--rule);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+
+.inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+/* Brand */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 50%;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.brand:hover .mark {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brandName {
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+.brandRole {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+
+/* Desktop nav */
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.navLink {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4em;
+  padding: 0.5rem 0.7rem;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink-2);
+  text-decoration: none;
+  border-radius: var(--radius);
+  transition: color var(--dur-fast) ease;
+}
+
+.navLink:hover,
+.navLink[aria-current] {
+  color: var(--ink);
+}
+
+.navLink::after {
+  content: "";
+  position: absolute;
+  left: 0.7rem;
+  right: 0.7rem;
+  bottom: 0.25rem;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.navLink[aria-current]::after {
+  transform: scaleX(1);
+}
+
+.navIndex {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--ink-3);
+}
+
+.navLink[aria-current] .navIndex {
+  color: var(--accent-text);
+}
+
+/* Actions */
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.iconButton {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  color: var(--ink-2);
+  transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.iconButton:hover {
+  color: var(--ink);
+  border-color: var(--ink-3);
+}
+
+.resume {
+  min-height: 44px;
+  padding-inline: 1.05rem;
+}
+
+.menuButton {
+  display: none;
+}
+
+/* Mobile panel */
+
+.panel {
+  position: absolute;
+  top: var(--header-h);
+  left: 0;
+  right: 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+  padding-block: var(--space-3) var(--space-6);
+  box-shadow: var(--shadow);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.panelList {
+  margin-bottom: var(--space-5);
+}
+
+.panelLink {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+.panelLink:hover {
+  color: var(--accent-text);
+}
+
+.panelResume {
+  width: 100%;
+}
+
+@media (max-width: 1080px) {
+  .brandRole {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .nav {
+    display: none;
+  }
+
+  .menuButton {
+    display: inline-grid;
+  }
+}
+
+@media (max-width: 520px) {
+  .resume span {
+    display: none;
+  }
+
+  .resume {
+    width: 44px;
+    padding: 0;
+  }
+
+  .brandName {
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .brandText {
+    display: none;
+  }
+}

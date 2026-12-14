@@ -1,0 +1,464 @@
+.hero {
+  position: relative;
+  padding-top: clamp(2.5rem, 1rem + 5vw, 5.5rem);
+  padding-bottom: var(--space-8);
+  overflow: clip;
+}
+
+/* Blueprint grid, faded toward the edges */
+.grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--blueprint-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--blueprint-grid) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: -1px -1px;
+  mask-image: radial-gradient(ellipse 70% 60% at 70% 35%, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 70% 35%, #000 30%, transparent 75%);
+}
+
+.layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4.4fr);
+  gap: clamp(2rem, 1rem + 4vw, 6rem);
+  align-items: center;
+}
+
+/* ---------- Copy ---------- */
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--ink-2);
+  margin-bottom: var(--space-5);
+}
+
+.pulse {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pulse::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    animation: pulse 2.6s var(--ease-out) infinite;
+  }
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.name {
+  font-family: var(--font-serif);
+  font-size: clamp(3.6rem, 1.4rem + 7.6vw, 8.4rem);
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+}
+
+.name em {
+  font-style: italic;
+  color: var(--ink-2);
+}
+
+.role {
+  font-family: var(--font-mono);
+  font-size: clamp(0.8rem, 0.72rem + 0.3vw, 0.95rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.role::before {
+  content: "";
+  width: 2.5rem;
+  height: 1px;
+  background: currentColor;
+}
+
+.statement {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  max-width: 24ch;
+  margin-bottom: var(--space-5);
+}
+
+.statement em {
+  font-style: italic;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.summary {
+  max-width: 56ch;
+  color: var(--ink-2);
+  font-size: var(--text-md);
+  margin-bottom: var(--space-6);
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-7);
+}
+
+.fileMeta {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  padding: 0.15rem 0.35rem;
+  border-radius: 3px;
+  border: 1px solid currentColor;
+  opacity: 0.75;
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, auto));
+  justify-content: start;
+  gap: var(--space-4) var(--space-7);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--rule);
+}
+
+.meta dt {
+  margin-bottom: 0.3rem;
+}
+
+.meta dd {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ink);
+}
+
+/* ---------- Plate (portrait) ---------- */
+
+.plate {
+  position: relative;
+  justify-self: end;
+  width: 100%;
+  max-width: 440px;
+}
+
+.frame {
+  position: relative;
+  padding: clamp(0.75rem, 0.5rem + 1vw, 1.25rem);
+  background: var(--mat);
+  border-radius: 2px;
+  box-shadow: var(--shadow);
+  transform: rotate(0.6deg);
+}
+
+:root[data-theme="light"] .frame {
+  outline: 1px solid var(--rule);
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--mat);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  /* White studio backdrop melts into the paper mat */
+  mix-blend-mode: multiply;
+  filter: saturate(0.85) contrast(1.03);
+}
+
+/* Registration marks */
+.corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: var(--blueprint);
+  border-style: solid;
+  border-width: 0;
+  opacity: 0.9;
+}
+
+.tl {
+  top: -9px;
+  left: -9px;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.tr {
+  top: -9px;
+  right: -9px;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.bl {
+  bottom: -9px;
+  left: -9px;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+.br {
+  bottom: -9px;
+  right: -9px;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+/* Blueprint callouts over the plate edge */
+.notes {
+  position: absolute;
+  right: -14px;
+  bottom: 12%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.55rem;
+  margin: 0;
+}
+
+.notes li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+  color: #24384f;
+  background: rgb(241 237 229 / 0.92);
+  border: 1px solid rgb(58 95 136 / 0.55);
+  padding: 0.35rem 0.55rem;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.leader {
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: calc(1.75rem + var(--i) * 0.9rem);
+  height: 1px;
+  background: rgb(58 95 136 / 0.7);
+}
+
+.leader::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid rgb(58 95 136 / 0.9);
+  background: var(--mat);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .notes li {
+    animation: note-in 700ms var(--ease-out) both;
+    animation-delay: calc(500ms + var(--i) * 140ms);
+  }
+}
+
+@keyframes note-in {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* ---------- Proof strip ---------- */
+
+.proof {
+  margin-top: var(--space-8);
+  border-top: 1px solid var(--rule-strong);
+}
+
+.proofTitle {
+  padding-block: var(--space-4);
+}
+
+.proofTitle span {
+  color: var(--accent-text);
+}
+
+.proofList {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--rule);
+}
+
+.proofItem {
+  padding: var(--space-5) var(--space-5) var(--space-5) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.proofItem + .proofItem {
+  padding-left: var(--space-5);
+  border-left: 1px solid var(--rule);
+}
+
+.proofValue {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 1.6rem + 2vw, 3.3rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.proofUnit {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  letter-spacing: 0;
+  color: var(--ink-2);
+}
+
+.proofContext {
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+  max-width: 30ch;
+}
+
+.proofSource {
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1080px) {
+  .proofList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .proofItem:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .proofItem:nth-child(n + 3) {
+    border-top: 1px solid var(--rule);
+  }
+}
+
+@media (max-width: 1080px) and (min-width: 761px) {
+  .layout {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .meta {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .plate {
+    justify-self: start;
+    max-width: min(300px, 64vw);
+    order: -1;
+    margin: var(--space-2) 0 var(--space-4) 9px;
+  }
+
+  .notes li {
+    font-size: 0.64rem;
+    padding: 0.28rem 0.45rem;
+  }
+
+  .meta {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .tz,
+  .captionName {
+    display: none;
+  }
+
+  .meta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ctas > a {
+    flex: 1 1 100%;
+  }
+
+  .proofList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .proofItem,
+  .proofItem + .proofItem {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .proofItem + .proofItem {
+    border-top: 1px solid var(--rule);
+  }
+
+  .notes {
+    right: -8px;
+  }
+}

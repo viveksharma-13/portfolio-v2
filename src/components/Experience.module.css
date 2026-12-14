@@ -1,0 +1,206 @@
+/* ---------- Ruler ---------- */
+
+.ruler {
+  padding-top: 3.75rem;
+  margin-bottom: var(--space-8);
+}
+
+.track {
+  position: relative;
+  height: 46px;
+  border-top: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--rule) 0 1px,
+    transparent 1px calc(100% / 60)
+  );
+}
+
+.segment {
+  position: absolute;
+  top: 9px;
+  bottom: 9px;
+  border-radius: 3px;
+  background: var(--accent);
+  min-width: 6px;
+}
+
+.segment[data-kind="Internship"] {
+  background: var(--blueprint);
+}
+
+.segmentLabel {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 18px);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+/* Adjacent internships: stagger labels so they never collide */
+.segment:nth-child(2) .segmentLabel {
+  bottom: calc(100% + 34px);
+}
+
+.segment:nth-child(3) .segmentLabel {
+  left: auto;
+  right: 0;
+  bottom: calc(100% + 14px);
+}
+
+.ticks {
+  position: relative;
+  height: 1.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-3);
+}
+
+.ticks span {
+  position: absolute;
+  top: 0.4rem;
+  transform: translateX(-1px);
+  padding-left: 0.35rem;
+  border-left: 1px solid var(--rule-strong);
+}
+
+.legend {
+  display: flex;
+  gap: var(--space-5);
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-3);
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.legend span::before {
+  content: "";
+  width: 18px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.legend [data-kind="Internship"]::before {
+  background: var(--blueprint);
+}
+
+/* ---------- Log ---------- */
+
+.log {
+  border-top: 1px solid var(--rule-strong);
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 2.4fr) minmax(0, 3.6fr) minmax(0, 6fr);
+  gap: var(--space-5) clamp(1.5rem, 1rem + 2vw, 3.5rem);
+  padding-block: var(--space-7);
+  border-bottom: 1px solid var(--rule);
+}
+
+.dates {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--ink);
+  margin-bottom: var(--space-2);
+}
+
+.role {
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 1.25rem + 1vw, 2.1rem);
+  line-height: 1.05;
+  margin-bottom: var(--space-2);
+}
+
+.company {
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+}
+
+.focus {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--text-md);
+  color: var(--ink-2);
+}
+
+.what {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.highlights {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.highlights li {
+  position: relative;
+  padding-left: 1.2rem;
+  color: var(--ink-2);
+  font-size: 0.95rem;
+}
+
+.highlights li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.75em;
+  width: 0.6rem;
+  height: 1px;
+  background: var(--ink-3);
+}
+
+.metric {
+  display: inline-block;
+  margin-right: 0.5rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-text);
+  background: var(--accent-wash);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+@media (max-width: 1080px) {
+  .entry {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  .what {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .segmentLabel {
+    display: none;
+  }
+
+  .track {
+    height: 34px;
+  }
+
+  .ruler {
+    padding-top: 0;
+    margin-bottom: var(--space-6);
+  }
+}
